@@ -60,7 +60,7 @@ jq -n \
         decryption: "none"
       },
       streamSettings: {
-        network: "tcp",
+        network: "raw",
         security: "reality",
         realitySettings: {
           show: false,
@@ -127,7 +127,7 @@ if [ -z "$PUBLIC_IP" ]; then
   exit 1
 fi
 
-VLESS_URI="vless://${UUID}@${PUBLIC_IP}:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=${SNI}&fp=chrome&pbk=${PUBLIC_KEY}&sid=${SHORT_ID}&spx=%2F&type=tcp#Origin-V2Ray"
+VLESS_URI="vless://${UUID}@${PUBLIC_IP}:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=${SNI}&fp=chrome&pbk=${PUBLIC_KEY}&sid=${SHORT_ID}&spx=%2F&type=raw#Origin-V2Ray"
 
 umask 077
 printf '%s\n' "$VLESS_URI" > /root/origin-v2ray-client.txt
