@@ -4,7 +4,7 @@ Single-client Xray VLESS deployment assets.
 
 ## Oracle Cloud Always Free deployment (recommended)
 
-The repository includes `oracle-free-user-data.sh`, a cloud-init bootstrap script for an Ubuntu VM. It installs Xray-core, generates a unique UUID and REALITY keypair on the VM, configures VLESS + REALITY on TCP port 443, enables the host firewall, and writes the one client URI to:
+The repository includes `oracle-free-user-data.sh`, a cloud-init bootstrap script for an Ubuntu VM. It installs Xray-core, generates a unique UUID and REALITY keypair on the VM, configures VLESS + REALITY using the current RAW transport on port 443, enables the host firewall, and writes the one client URI to:
 
 `/root/origin-v2ray-client.txt`
 
