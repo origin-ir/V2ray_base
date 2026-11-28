@@ -32,7 +32,7 @@ install -m 0755 "$TMP_DIR/xray/xray" /usr/local/bin/xray
 UUID="$(/usr/local/bin/xray uuid | tr -d '\r\n')"
 KEY_OUTPUT="$(/usr/local/bin/xray x25519)"
 PRIVATE_KEY="$(printf '%s\n' "$KEY_OUTPUT" | awk -F': *' '/^(PrivateKey|Private key):/ {print $2; exit}')"
-PUBLIC_KEY="$(printf '%s\n' "$KEY_OUTPUT" | awk -F': *' '/^(Password( \\(PublicKey\\))?|PublicKey|Public key):/ {print $2; exit}')"
+PUBLIC_KEY="$(printf '%s\n' "$KEY_OUTPUT" | awk -F': *' '/^(Password|Password \(PublicKey\)|PublicKey|Public key):/ {print $2; exit}')"
 SHORT_ID="$(openssl rand -hex 8)"
 
 if [ -z "$UUID" ] || [ -z "$PRIVATE_KEY" ] || [ -z "$PUBLIC_KEY" ] || [ -z "$SHORT_ID" ]; then
